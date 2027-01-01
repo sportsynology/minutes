@@ -9,7 +9,7 @@
 :root{--red:#d60000;--line:#ececec;--ink:#161616;--soft:#f6f6f6;--mute:#6f6f6f}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:'Mitr',sans-serif;font-weight:300;font-size:15px;line-height:1.6}
-.wrap{max-width:1140px;margin:auto;padding:0 28px}
+.wrap{max-width:1320px;margin:auto;padding:0 28px}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
 h1{font-size:19px;font-weight:500;margin:0}
@@ -23,7 +23,7 @@ nav a{display:flex;align-items:center;gap:8px;padding:7px 18px;border-radius:99p
 nav a.on{background:#fff;color:var(--ink);font-weight:400;box-shadow:0 1px 4px #0000001a}
 nav a.on svg{color:var(--red)}
 input,select,textarea,button{font:inherit;color:var(--ink);background:#fff;border:1px solid #ddd;border-radius:99px;padding:7px 16px;max-width:100%;outline:0}
-textarea{width:100%;resize:vertical;border-radius:16px}
+textarea{display:block;width:100%;resize:none;overflow:hidden;border-radius:18px;line-height:24px;overflow-wrap:anywhere}
 input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -35,15 +35,22 @@ a{color:var(--ink)}
 .tab b{font-weight:500;margin-left:8px}
 .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .filters{margin-bottom:24px;font-size:14px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;font-size:14px}
-th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
-td input,td select,td textarea{text-align:center;text-align-last:center}
-th{background:#0b1f4d;color:#fff;font-weight:400;font-size:14px;border:0;white-space:nowrap}
-th:first-child{border-radius:99px 0 0 99px}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:16px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+th{background:#0b1f4d;color:#fff;font-weight:400;border:0;white-space:nowrap;vertical-align:middle}
+th:first-child{border-radius:99px 0 0 99px;padding-left:24px}
 th:last-child{border-radius:0 99px 99px 0}
-td input,td select,td textarea{font-size:13px;padding:5px 12px}
-td textarea{display:block;margin:0 auto;min-width:180px;border-color:transparent;background:var(--soft);resize:none;field-sizing:content}
+.c-job{width:21%}.c-meet{width:16%}.c-dept{width:90px}.c-own{width:100px}.c-due{width:160px}.c-status{width:140px}
+th.c-job,th.c-note,td.job,td.note{text-align:left}
+td.job{padding-left:24px}
+th.c-note{padding-left:24px}
+.v{line-height:24px;min-width:0;overflow-wrap:anywhere}
+.v.t{padding:6px 0}
+.job .v{white-space:pre-wrap}
+td input,td select,td textarea{display:block;width:100%;font-size:13px;line-height:24px;padding:5px 12px}
+td input,td select{height:36px;padding-top:0;padding-bottom:0;text-align:center;text-align-last:center}
+td textarea{border-color:transparent;background:var(--soft);padding:5px 14px;min-height:36px}
+td textarea:focus{background:#fff}
 .sub{font-size:12px;color:var(--mute)}
 .red{color:var(--red)}
 select[data-v="ค้าง"]{color:var(--red);border-color:var(--red)}
@@ -52,14 +59,16 @@ select[data-v="เสร็จ"]{background:var(--soft);border-color:var(--soft)
 .top [name=title]{flex:1;min-width:200px}
 input[readonly]{background:var(--soft);border-color:var(--soft)}
 .split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px;align-items:start}
-#notes{min-height:460px;line-height:2;border:0;background:var(--soft);padding:20px 22px;border-radius:22px}
+#notes{min-height:460px;overflow:hidden;line-height:2;border:0;background:var(--soft);padding:20px 22px;border-radius:22px}
 .group{border-top:1px solid var(--line);padding:14px 0}
 .group header{border:0;display:flex;justify-content:space-between;align-items:center}
 .add{border:0;color:var(--red);font-size:13px;padding:2px 10px}
 .task{margin-top:12px;padding:8px 10px 14px;border:1px solid var(--line);border-radius:22px;display:grid;gap:8px}
-.task input,.task select{font-size:13px;padding:5px 13px}
-.task .detail{display:flex;gap:6px}
+.task input,.task select{font-size:13px;line-height:24px;height:36px;padding:0 14px}
+.task textarea{font-size:13px;padding:5px 14px;min-height:36px}
+.task .detail{display:flex;gap:6px;align-items:flex-start}
 .task [data-k=detail]{flex:1;min-width:0;border-color:transparent;font-size:15px}
+.task [data-remove]{height:36px}
 .task [data-k=detail]:focus{border-color:var(--ink)}
 .task [data-remove]{border:0;color:var(--mute);padding:0 12px}
 .task [data-k=owner]{width:150px}
@@ -73,22 +82,13 @@ header .wrap{padding-top:12px;padding-bottom:12px}
 nav{width:100%}
 nav a{flex:1;justify-content:center;padding:9px 8px}
 main{padding-top:12px!important}
-input,select,textarea,.task input,.task select,td input,td select,td textarea{font-size:16px;min-height:42px}
+input,select,textarea,.task input,.task select,.task textarea{font-size:16px;min-height:42px}
+.task input,.task select{height:42px}
+.task textarea{padding:8px 14px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tab{padding:7px 4px;font-size:13px}
 .tab b{margin-left:5px}
 .filters>*{flex:1 1 100%;min-width:0}
-.scroll{overflow:visible}
-table,tbody,tr,td{display:block;width:100%;min-width:0}
-thead{display:none}
-tr{border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px}
-td{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border:0;overflow-wrap:anywhere}
-td::before{content:attr(data-label);color:var(--mute);font-size:12px;text-align:left}
-td>*{grid-column:2;min-width:0}
-td input,td select,td textarea{width:100%}
-td textarea{min-width:0;margin:0}
-td.job{display:block;font-size:16px;font-weight:400;padding:0 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
-td.job::before{display:none}
 .top>*{flex:1 1 100%;min-width:0}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 .task .row>*{flex:1 1 100%}
@@ -96,6 +96,22 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 .due input{flex:1;min-width:0}
 .add{padding:8px 10px}
 #notes{padding:16px}
+}
+@media(max-width:1200px){
+table,tbody,tr,td{display:block;width:100%}
+thead,colgroup{display:none}
+tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
+tr{border:1px solid var(--line);border-radius:22px;padding:14px 16px;min-width:0}
+td{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:12px;align-items:start;padding:4px 0;border:0;text-align:left}
+td::before{content:attr(data-label);color:var(--mute);font-size:12px;line-height:24px;padding:6px 0}
+td input,td select,td textarea{font-size:16px;text-align:left;text-align-last:left}
+td input,td select{height:42px}
+td textarea{min-height:42px;padding:8px 14px}
+td .v.t{padding:6px 0}
+td .sub.red{padding:2px 14px 0}
+td.job{display:block;padding:0 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line);font-size:16px;font-weight:400}
+td.job::before{display:none}
+td.job .v{padding:0}
 }
 </style>
 </head>
@@ -189,33 +205,42 @@ function dashboard() {
       ${teams.length ? `<select data-filter="team">${opts(teams, filter.team, 'ทุกทีม')}</select>` : ''}
       <label class="due">วันประชุม <input type="date" data-filter="date" value="${filter.date}"></label>
     </div>
-    <div class="scroll"><table>
-      <thead><tr><th>งาน</th><th>การประชุม</th><th>แผนก</th><th>ผู้รับผิดชอบ</th><th>กำหนดส่ง</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead>
+    <table>
+      <colgroup><col class="c-job"><col class="c-meet"><col class="c-dept"><col class="c-own"><col class="c-due"><col class="c-status"><col></colgroup>
+      <thead><tr><th class="c-job">งาน</th><th>การประชุม</th><th>แผนก</th><th>ผู้รับผิดชอบ</th><th>กำหนดส่ง</th><th>สถานะ</th><th class="c-note">หมายเหตุ</th></tr></thead>
       <tbody>${shown.map(t => `<tr data-id="${esc(t.id)}">
-        <td class="job">${esc(t.detail)}</td>
-        <td data-label="การประชุม"><a href="#record/${encodeURIComponent(meetingKey(t))}">${esc(t.title)}</a><div class="sub">${thDate(t.meetingDate)}</div></td>
-        <td data-label="แผนก">${esc(t.dept.replace('ฝ่าย',''))} ${esc(t.team)}</td>
-        <td data-label="ผู้รับผิดชอบ">${esc(t.owner) || '-'}</td>
-        <td data-label="กำหนดส่ง"><input type="date" data-field="dueDate" value="${esc(t.dueDate)}">${isLate(t)?'<div class="sub red">เกินกำหนด</div>':''}</td>
-        <td data-label="สถานะ">${statusSelect(t.status,'data-field="status"')}</td>
-        <td data-label="หมายเหตุ"><textarea rows="1" data-field="note" placeholder="เพิ่มหมายเหตุ">${esc(t.note)}</textarea></td>
+        <td class="job"><div class="v t">${esc(t.detail)}</div></td>
+        <td data-label="การประชุม"><div class="v t"><a href="#record/${encodeURIComponent(meetingKey(t))}">${esc(t.title)}</a><div class="sub">${thDate(t.meetingDate)}</div></div></td>
+        <td data-label="แผนก"><div class="v t">${esc(t.dept.replace('ฝ่าย',''))} ${esc(t.team)}</div></td>
+        <td data-label="ผู้รับผิดชอบ"><div class="v t">${esc(t.owner) || '-'}</div></td>
+        <td data-label="กำหนดส่ง"><div class="v"><input type="date" data-field="dueDate" value="${esc(t.dueDate)}">${isLate(t)?'<div class="sub red">เกินกำหนด</div>':''}</div></td>
+        <td data-label="สถานะ"><div class="v">${statusSelect(t.status,'data-field="status"')}</div></td>
+        <td class="note" data-label="หมายเหตุ"><div class="v"><textarea rows="1" data-field="note" placeholder="เพิ่มหมายเหตุ">${esc(t.note)}</textarea></div></td>
       </tr>`).join('') || '<tr><td colspan="7" class="job">ไม่มีรายการ</td></tr>'}</tbody>
-    </table></div>`;
+    </table>`;
+  fitAll();
 }
 
 /* ---------- หน้าบันทึก ---------- */
 function taskHtml(t) {
   return `<div class="task" ${t.id?`data-id="${esc(t.id)}"`:''} data-dept="${esc(t.dept)}" data-team="${esc(t.team)}">
-    <div class="detail"><input data-k="detail" placeholder="งานที่ต้องทำ" value="${esc(t.detail)}">
+    <div class="detail"><textarea rows="1" data-k="detail" placeholder="งานที่ต้องทำ">${esc(t.detail)}</textarea>
       ${t.id ? '' : '<button type="button" data-remove aria-label="ลบ">×</button>'}</div>
     <div class="row">
       <input data-k="owner" placeholder="ผู้รับผิดชอบ" value="${esc(t.owner)}">
       ${statusSelect(t.status,'data-k="status" aria-label="สถานะ"')}
       <label class="due">ส่ง <input type="date" data-k="dueDate" value="${esc(t.dueDate)}"></label>
     </div>
-    <input data-k="note" placeholder="หมายเหตุ" value="${esc(t.note)}">
+    <textarea rows="1" data-k="note" placeholder="หมายเหตุ">${esc(t.note)}</textarea>
   </div>`;
 }
+// ปรับความสูงช่องพิมพ์ให้เห็นข้อความครบ
+const fit = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
+const fitAll = () => document.querySelectorAll('#app textarea').forEach(fit);
+document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') fit(e.target); });
+window.addEventListener('resize', fitAll);
+document.fonts.ready.then(fitAll);
+document.fonts.addEventListener('loadingdone', fitAll);
 const values = row => Object.fromEntries([...row.querySelectorAll('[data-k]')].map(el => [el.dataset.k, el.value.trim()]));
 
 function recordPage(key) {
@@ -270,10 +295,13 @@ function recordPage(key) {
       const [dept, team] = add.dataset.add.split('|');
       const rows = add.closest('[data-group]').querySelector('.rows');
       rows.insertAdjacentHTML('beforeend', taskHtml({dept, team, status:'ค้าง'}));
-      rows.lastElementChild.querySelector('input').focus();
+      rows.lastElementChild.querySelectorAll('textarea').forEach(fit);
+      rows.lastElementChild.querySelector('textarea').focus();
     }
     if (e.target.matches('[data-remove]')) e.target.closest('.task').remove();
   };
+  fitAll();
+  area.addEventListener('keyup', () => fit(area));
   form.onsubmit = async e => {
     e.preventDefault();
     const head = {meetingDate:form.meetingDate.value, title:form.title.value.trim()};
