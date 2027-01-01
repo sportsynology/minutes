@@ -110,6 +110,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 <div id="msg" class="wrap"></div>
 <main id="app" class="wrap"></main>
 <script>
+// วาง URL ของ Apps Script (ลงท้าย /exec) ตรงนี้ ถ้าเว้นว่าง = โหมดทดลอง
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQt40Hci3ISHuco65zSbjG3xQhMKiEuCEKk-Q7k0WDqVlbzGaK4Qmhump0f1Ixnw4Y4g/exec';
 
 const DEPTS = {'ฝ่ายขาย':['B2C','B2B'],'ฝ่ายการตลาด':[],'ฝ่ายบัญชี':[],'ฝ่ายบริหาร':[]};
@@ -134,14 +135,9 @@ const isLate = t => t.status !== 'เสร็จ' && t.dueDate && t.dueDate < t
 
 async function api(action, data = {}) {
   if (!API_URL) return demo(action, data);
-  let pass = localStorage.getItem('pass') || prompt('รหัสเข้าใช้งาน') || '';
-  const res = await fetch(API_URL, {method:'POST', body:JSON.stringify({action, pass, ...data})});
+  const res = await fetch(API_URL, {method:'POST', body:JSON.stringify({action, ...data})});
   const json = await res.json();
-  if (!json.ok) {
-    if (json.error === 'รหัสไม่ถูกต้อง') localStorage.removeItem('pass');
-    throw new Error(json.error);
-  }
-  localStorage.setItem('pass', pass);
+  if (!json.ok) throw new Error(json.error);
   return json;
 }
 
