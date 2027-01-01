@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปการประชุม</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d60000;--line:#ececec;--ink:#161616;--soft:#f6f6f6;--mute:#6f6f6f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Mitr',sans-serif;font-weight:300;font-size:15px;line-height:1.6}
+.wrap{max-width:1140px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+h1{font-size:19px;font-weight:500;margin:0}
+h1::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:10px}
+h2{font-size:16px;font-weight:500;margin:0 0 14px}
+h3{font-size:14px;font-weight:500;margin:0}
+main{padding-top:28px!important;padding-bottom:60px!important}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:99px}
+nav a{display:flex;align-items:center;gap:8px;padding:7px 18px;border-radius:99px;color:var(--mute);text-decoration:none;font-size:14px}
+nav a.on{background:#fff;color:var(--ink);font-weight:400;box-shadow:0 1px 4px #0000001a}
+nav a.on svg{color:var(--red)}
+input,select,textarea,button{font:inherit;color:var(--ink);background:#fff;border:1px solid #ddd;border-radius:99px;padding:7px 16px;max-width:100%;outline:0}
+textarea{width:100%;resize:vertical;border-radius:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:400;padding:8px 32px}
+a{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{margin-bottom:12px}
+.tab{border-color:var(--line)}
+.tab b{font-weight:500;margin-left:8px}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters{margin-bottom:24px;font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;font-size:14px}
+th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+td input,td select,td textarea{text-align:center;text-align-last:center}
+th{background:#0b1f4d;color:#fff;font-weight:400;font-size:14px;border:0;white-space:nowrap}
+th:first-child{border-radius:99px 0 0 99px}
+th:last-child{border-radius:0 99px 99px 0}
+td input,td select,td textarea{font-size:13px;padding:5px 12px}
+td textarea{display:block;margin:0 auto;min-width:180px;border-color:transparent;background:var(--soft);resize:none;field-sizing:content}
+.sub{font-size:12px;color:var(--mute)}
+.red{color:var(--red)}
+select[data-v="ค้าง"]{color:var(--red);border-color:var(--red)}
+select[data-v="เสร็จ"]{background:var(--soft);border-color:var(--soft);color:var(--mute)}
+.top{margin-bottom:28px}
+.top [name=title]{flex:1;min-width:200px}
+input[readonly]{background:var(--soft);border-color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px;align-items:start}
+#notes{min-height:460px;line-height:2;border:0;background:var(--soft);padding:20px 22px;border-radius:22px}
+.group{border-top:1px solid var(--line);padding:14px 0}
+.group header{border:0;display:flex;justify-content:space-between;align-items:center}
+.add{border:0;color:var(--red);font-size:13px;padding:2px 10px}
+.task{margin-top:12px;padding:8px 10px 14px;border:1px solid var(--line);border-radius:22px;display:grid;gap:8px}
+.task input,.task select{font-size:13px;padding:5px 13px}
+.task .detail{display:flex;gap:6px}
+.task [data-k=detail]{flex:1;min-width:0;border-color:transparent;font-size:15px}
+.task [data-k=detail]:focus{border-color:var(--ink)}
+.task [data-remove]{border:0;color:var(--mute);padding:0 12px}
+.task [data-k=owner]{width:150px}
+.task [data-k=note]{border-color:transparent;background:var(--soft)}
+.due{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+@media(max-width:850px){.wrap{padding:0 16px}.split{grid-template-columns:1fr;gap:28px}#notes{min-height:200px}}
+#msg{font-size:12px;color:var(--mute);min-height:20px;padding-top:8px;text-align:right}
+@media(max-width:700px){
+.wrap{padding:0 14px}
+header .wrap{padding-top:12px;padding-bottom:12px}
+nav{width:100%}
+nav a{flex:1;justify-content:center;padding:9px 8px}
+main{padding-top:12px!important}
+input,select,textarea,.task input,.task select,td input,td select,td textarea{font-size:16px;min-height:42px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{padding:7px 4px;font-size:13px}
+.tab b{margin-left:5px}
+.filters>*{flex:1 1 100%;min-width:0}
+.scroll{overflow:visible}
+table,tbody,tr,td{display:block;width:100%;min-width:0}
+thead{display:none}
+tr{border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px}
+td{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border:0;overflow-wrap:anywhere}
+td::before{content:attr(data-label);color:var(--mute);font-size:12px;text-align:left}
+td>*{grid-column:2;min-width:0}
+td input,td select,td textarea{width:100%}
+td textarea{min-width:0;margin:0}
+td.job{display:block;font-size:16px;font-weight:400;padding:0 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+td.job::before{display:none}
+.top>*{flex:1 1 100%;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+.task .row>*{flex:1 1 100%}
+.task [data-k=owner]{width:100%}
+.due input{flex:1;min-width:0}
+.add{padding:8px 10px}
+#notes{padding:16px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>สรุปการประชุม</h1>
+  <nav>
+    <a href="#dashboard" id="navDash"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 11h8v10h-8zM3 14h8v7H3z"/></svg>แดชบอร์ด</a>
+    <a href="#record" id="navRec"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>บันทึกประชุม</a>
+  </nav>
+</div></header>
+<div id="msg" class="wrap"></div>
+<main id="app" class="wrap"></main>
+<script>
+https://script.google.com/macros/s/AKfycbyQt40Hci3ISHuco65zSbjG3xQhMKiEuCEKk-Q7kOWDqVlbzGaK4Qmhump0f1Ixnw4Y4g/exec
+const API_URL = '';
+
+const DEPTS = {'ฝ่ายขาย':['B2C','B2B'],'ฝ่ายการตลาด':[],'ฝ่ายบัญชี':[],'ฝ่ายบริหาร':[]};
+const STATUSES = ['ค้าง','รอข้อมูล','รอตัดสินใจ','เสร็จ'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date().toLocaleDateString('sv-SE');
+const thDate = d => d ? new Date(d+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}) : '-';
+const opts = (list, sel, all) => (all ? `<option value="">${all}</option>` : '') +
+  list.map(v => `<option ${v===sel?'selected':''}>${esc(v)}</option>`).join('');
+const GROUPS = Object.entries(DEPTS).flatMap(([d,ts]) => ts.length ? ts.map(t=>[d,t]) : [[d,'']]);
+const meetingKey = m => m.meetingDate + '|' + m.title;
+const ICON = {
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  cal:'<svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>',
+  note:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>',
+  list:'<svg viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>'};
+
+let tasks = [], notes = [], dirty = false, lastHash = location.hash;
+const filter = {status:'',dept:'',team:'',date:'',late:false};
+const isLate = t => t.status !== 'เสร็จ' && t.dueDate && t.dueDate < today();
+
+async function api(action, data = {}) {
+  if (!API_URL) return demo(action, data);
+  let pass = localStorage.getItem('pass') || prompt('รหัสเข้าใช้งาน') || '';
+  const res = await fetch(API_URL, {method:'POST', body:JSON.stringify({action, pass, ...data})});
+  const json = await res.json();
+  if (!json.ok) {
+    if (json.error === 'รหัสไม่ถูกต้อง') localStorage.removeItem('pass');
+    throw new Error(json.error);
+  }
+  localStorage.setItem('pass', pass);
+  return json;
+}
+
+function demo(action, data) {
+  const db = JSON.parse(localStorage.getItem('demo2') || 'null') || {
+    notes:[{meetingDate:today(),title:'ประชุมตัวอย่าง',notes:'• ทบทวนยอดขาย\n• วางแผนแคมเปญ'}],
+    tasks:[
+      {id:'1',meetingDate:today(),title:'ประชุมตัวอย่าง',dept:'ฝ่ายขาย',team:'B2B',detail:'ส่งใบเสนอราคาให้ลูกค้า',owner:'ทีม B2B',status:'รอข้อมูล',dueDate:today(),note:''},
+      {id:'2',meetingDate:today(),title:'ประชุมตัวอย่าง',dept:'ฝ่ายการตลาด',team:'',detail:'สรุปแผนแคมเปญ',owner:'',status:'ค้าง',dueDate:'2026-01-15',note:''}]};
+  const update = (id, fields) => db.tasks = db.tasks.map(t => t.id === id ? {...t, ...fields} : t);
+  if (action === 'update') update(data.id, data.fields);
+  if (action === 'save') {
+    if (data.note) db.notes = db.notes.filter(n => meetingKey(n) !== meetingKey(data.note)).concat(data.note);
+    data.changes.forEach(c => update(c.id, c.fields));
+    db.tasks = db.tasks.concat(data.items.map(i => ({...i, id:String(Date.now()+Math.random())})));
+  }
+  localStorage.setItem('demo2', JSON.stringify(db));
+  return db;
+}
+
+function say(text, bad) { $('#msg').textContent = text; $('#msg').classList.toggle('red', !!bad); }
+
+async function run(action, data, done) {
+  say(action === 'list' ? 'กำลังโหลด...' : 'กำลังบันทึก...');
+  try {
+    ({tasks, notes = []} = await api(action, data));
+    say(API_URL ? (done || '') : 'โหมดทดลอง');
+    return true;
+  } catch (e) { say('ไม่สำเร็จ: ' + e.message, true); return false; }
+}
+
+const statusSelect = (value, attr) => `<select ${attr} data-v="${esc(value)}">${STATUSES.includes(value)?'':'<option value="" selected>ไม่ระบุ</option>'}${opts(STATUSES,value)}</select>`;
+
+/* ---------- แดชบอร์ด ---------- */
+function dashboard() {
+  const base = tasks.filter(t => (!filter.dept || t.dept===filter.dept) && (!filter.team || t.team===filter.team) && (!filter.date || t.meetingDate===filter.date));
+  const shown = base.filter(t => (!filter.status || t.status===filter.status) && (!filter.late || isLate(t)))
+    .sort((a,b) => (a.dueDate||'9999').localeCompare(b.dueDate||'9999'));
+  const tab = (label, n, value, on) => `<button class="tab ${on?'on':''}" data-card="${value}">${label}<b>${n}</b></button>`;
+  const teams = DEPTS[filter.dept] || [];
+  $('#app').innerHTML = `
+    <div class="row tabs">
+      ${tab('ทั้งหมด', base.length, '', !filter.status && !filter.late)}
+      ${STATUSES.map(s => tab(s, base.filter(t=>t.status===s).length, s, filter.status===s)).join('')}
+      ${tab('เกินกำหนด', base.filter(isLate).length, 'late', filter.late)}
+    </div>
+    <div class="row filters">
+      <select data-filter="dept">${opts(Object.keys(DEPTS), filter.dept, 'ทุกแผนก')}</select>
+      ${teams.length ? `<select data-filter="team">${opts(teams, filter.team, 'ทุกทีม')}</select>` : ''}
+      <label class="due">วันประชุม <input type="date" data-filter="date" value="${filter.date}"></label>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>งาน</th><th>การประชุม</th><th>แผนก</th><th>ผู้รับผิดชอบ</th><th>กำหนดส่ง</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>${shown.map(t => `<tr data-id="${esc(t.id)}">
+        <td class="job">${esc(t.detail)}</td>
+        <td data-label="การประชุม"><a href="#record/${encodeURIComponent(meetingKey(t))}">${esc(t.title)}</a><div class="sub">${thDate(t.meetingDate)}</div></td>
+        <td data-label="แผนก">${esc(t.dept.replace('ฝ่าย',''))} ${esc(t.team)}</td>
+        <td data-label="ผู้รับผิดชอบ">${esc(t.owner) || '-'}</td>
+        <td data-label="กำหนดส่ง"><input type="date" data-field="dueDate" value="${esc(t.dueDate)}">${isLate(t)?'<div class="sub red">เกินกำหนด</div>':''}</td>
+        <td data-label="สถานะ">${statusSelect(t.status,'data-field="status"')}</td>
+        <td data-label="หมายเหตุ"><textarea rows="1" data-field="note" placeholder="เพิ่มหมายเหตุ">${esc(t.note)}</textarea></td>
+      </tr>`).join('') || '<tr><td colspan="7" class="job">ไม่มีรายการ</td></tr>'}</tbody>
+    </table></div>`;
+}
+
+/* ---------- หน้าบันทึก ---------- */
+function taskHtml(t) {
+  return `<div class="task" ${t.id?`data-id="${esc(t.id)}"`:''} data-dept="${esc(t.dept)}" data-team="${esc(t.team)}">
+    <div class="detail"><input data-k="detail" placeholder="งานที่ต้องทำ" value="${esc(t.detail)}">
+      ${t.id ? '' : '<button type="button" data-remove aria-label="ลบ">×</button>'}</div>
+    <div class="row">
+      <input data-k="owner" placeholder="ผู้รับผิดชอบ" value="${esc(t.owner)}">
+      ${statusSelect(t.status,'data-k="status" aria-label="สถานะ"')}
+      <label class="due">ส่ง <input type="date" data-k="dueDate" value="${esc(t.dueDate)}"></label>
+    </div>
+    <input data-k="note" placeholder="หมายเหตุ" value="${esc(t.note)}">
+  </div>`;
+}
+const values = row => Object.fromEntries([...row.querySelectorAll('[data-k]')].map(el => [el.dataset.k, el.value.trim()]));
+
+function recordPage(key) {
+  const all = new Map([...notes, ...tasks].map(m => [meetingKey(m), m]));
+  const m = key ? all.get(key) : null;
+  if (key && !m) return $('#app').innerHTML = '<p>ไม่พบการประชุมนี้</p>';
+  const date = m ? m.meetingDate : today();
+  const text = notes.find(n => m && meetingKey(n) === key)?.notes || '';
+  const list = m ? tasks.filter(t => meetingKey(t) === key) : [];
+  const groups = [...GROUPS];
+  list.forEach(t => { if (!groups.some(([d,x]) => d===t.dept && x===t.team)) groups.push([t.dept,t.team]); });
+  const past = [...all.entries()].sort((a,b) => b[0].localeCompare(a[0]));
+  $('#app').innerHTML = `<form id="form">
+    <div class="row top">
+      <select id="pick" aria-label="เปิดการประชุม"><option value="">ประชุมใหม่</option>
+        ${past.map(([k,x]) => `<option value="${esc(k)}" ${k===key?'selected':''}>${thDate(x.meetingDate)} - ${esc(x.title)}</option>`).join('')}</select>
+      <input type="date" name="meetingDate" aria-label="วันที่ประชุม" title="วันที่ประชุม" required value="${esc(date)}" ${m?'readonly':''}>
+      <input name="title" placeholder="หัวข้อประชุม" aria-label="หัวข้อประชุม" required value="${esc(m?.title)}" ${m?'readonly':''}>
+      <button class="main" type="submit">บันทึก</button>
+    </div>
+    <div class="split">
+      <section><h2>โน้ตประชุม</h2>
+        <textarea id="notes" placeholder="• สรุปการประชุมเป็นข้อ ๆ">${esc(text)}</textarea></section>
+      <section><h2>งานตามแผนก</h2>
+        ${groups.map(([d,x]) => `<div class="group" data-group>
+          <header><h3>${esc(d)} ${esc(x)}</h3><button type="button" class="add" data-add="${esc(d)}|${esc(x)}">+ เพิ่มงาน</button></header>
+          <div class="rows">${list.filter(t => t.dept===d && t.team===x).map(taskHtml).join('')}</div>
+        </div>`).join('')}
+      </section>
+    </div></form>`;
+  dirty = false;
+  const form = $('#form'), area = $('#notes');
+  const before = new Map([...form.querySelectorAll('.task[data-id]')].map(r => [r.dataset.id, values(r)]));
+
+  $('#pick').onchange = e => { e.stopPropagation(); location.hash = e.target.value ? 'record/' + encodeURIComponent(e.target.value) : 'record'; };
+  form.oninput = e => {
+    if (e.target.id === 'pick') return;
+    dirty = true;
+    if (e.target.dataset.k === 'status') e.target.dataset.v = e.target.value;
+  };
+  // ขึ้นจุดนำหน้าให้อัตโนมัติ
+  area.onfocus = () => { if (!area.value) area.value = '• '; };
+  area.onkeydown = e => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    e.preventDefault();
+    area.setRangeText('\n• ', area.selectionStart, area.selectionEnd, 'end');
+    dirty = true;
+  };
+  form.onclick = e => {
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const [dept, team] = add.dataset.add.split('|');
+      const rows = add.closest('[data-group]').querySelector('.rows');
+      rows.insertAdjacentHTML('beforeend', taskHtml({dept, team, status:'ค้าง'}));
+      rows.lastElementChild.querySelector('input').focus();
+    }
+    if (e.target.matches('[data-remove]')) e.target.closest('.task').remove();
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const head = {meetingDate:form.meetingDate.value, title:form.title.value.trim()};
+    if (!head.title) return say('กรุณาใส่หัวข้อประชุม', true);
+    if (!m && all.has(meetingKey(head))) return say('มีการประชุมวันและหัวข้อนี้แล้ว กรุณาเลือกจาก "เปิดการประชุม"', true);
+    const items = [], changes = [];
+    for (const row of form.querySelectorAll('.task')) {
+      const v = values(row), id = row.dataset.id;
+      if (id) {
+        const fields = Object.fromEntries(Object.entries(v).filter(([k,x]) => x !== before.get(id)[k] && !(k==='detail' && !x)));
+        if (Object.keys(fields).length) changes.push({id, fields});
+      } else if (v.detail) items.push({...head, dept:row.dataset.dept, team:row.dataset.team, ...v});
+    }
+    const value = area.value.trim() === '•' ? '' : area.value.trim();
+    const note = !m || value !== text.trim() ? {...head, notes:value} : null;
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    if (await run('save', {note, items, changes}, 'บันทึกแล้ว')) {
+      dirty = false;
+      const next = '#record/' + encodeURIComponent(meetingKey(head));
+      if (location.hash === next) render(); else location.hash = next;
+    } else btn.disabled = false;
+  };
+}
+
+/* ---------- ควบคุมหน้า ---------- */
+function render() {
+  const h = location.hash.slice(1);
+  const rec = h === 'record' || h.startsWith('record/');
+  $('#navRec').classList.toggle('on', rec);
+  $('#navDash').classList.toggle('on', !rec);
+  dirty = false;
+  if (rec) recordPage(decodeURIComponent(h.slice(7))); else dashboard();
+}
+
+$('#app').addEventListener('change', async e => {
+  const el = e.target;
+  if (el.dataset.filter) {
+    filter[el.dataset.filter] = el.value;
+    if (el.dataset.filter === 'dept') filter.team = '';
+    return dashboard();
+  }
+  const field = el.dataset.field;
+  if (!field) return;
+  const fields = {[field]:el.value};
+  const ok = await run('update', {id:el.closest('[data-id]').dataset.id, fields}, 'บันทึกแล้ว');
+  if (ok && !busy()) render();
+});
+$('#app').addEventListener('click', e => {
+  const c = e.target.closest('[data-card]');
+  if (!c) return;
+  filter.late = c.dataset.card === 'late';
+  filter.status = filter.late ? '' : c.dataset.card;
+  dashboard();
+});
+// ไม่วาดหน้าใหม่ทับขณะกำลังพิมพ์ หรืออยู่หน้าบันทึก
+const busy = () => !!$('#form') || ['TEXTAREA','INPUT','SELECT'].includes(document.activeElement.tagName);
+// ดึงข้อมูลใหม่จาก Sheets เอง: ตอนสลับกลับมาที่แท็บ และทุก 1 นาที
+const sync = async () => { if (API_URL && !busy() && !document.hidden && await run('list') && !busy()) render(); };
+document.addEventListener('visibilitychange', sync);
+setInterval(sync, 60000);
+window.addEventListener('hashchange', async () => {
+  if (location.hash === lastHash) return;
+  if (dirty && !confirm('ยังไม่ได้บันทึก ต้องการออกจากหน้านี้?')) return void (location.hash = lastHash);
+  lastHash = location.hash;
+  render();
+  if (API_URL && !location.hash.startsWith('#record') && await run('list') && !busy()) render();
+});
+window.addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+run('list').then(ok => { if (ok) render(); });
+</script>
+</body>
+</html>
